@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LS_DYNA_CU (RTX 5090 GPU) vs. Standard CPU LS-DYNA — AISICO Test #2519 Crash-Movies</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: #101217; color: #e5e7eb; margin: 0; padding: 24px; }
+    .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+    h1 { font-size: 22px; margin: 0 0 8px 0; color: #f8fafc; }
+    .sub { font-size: 13.5px; color: #94a3b8; margin: 0; line-height: 1.55; }
+    .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .kpi { background: #181b22; border: 1px solid #282d39; border-radius: 10px; padding: 12px 14px; }
+    .kpi .v { font-size: 20px; font-weight: 800; color: #34d399; }
+    .kpi .v.blue { color: #60a5fa; }
+    .kpi .k { font-size: 11.5px; color: #94a3b8; margin-top: 3px; }
+    .divider { border: none; border-top: 1px solid #282d39; margin: 4px 0; }
+    .group { display: flex; flex-direction: column; gap: 14px; }
+    .ghdr h2 { font-size: 17px; margin: 0; color: #f8fafc; }
+    .gsub { font-size: 12.5px; margin: 4px 0 0 0; color: #94a3b8; line-height: 1.45; }
+    .card { background: #181b22; border: 1px solid #282d39; border-radius: 10px; padding: 14px; }
+    .hdr { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+    h3 { font-size: 14px; margin: 0; color: #f1f5f9; }
+    p { font-size: 12px; margin: 2px 0 0 0; color: #94a3b8; }
+    .lbl-slow { margin-bottom: 5px; color: #fcd34d; font-weight: 600; }
+    .lbl-real { margin-bottom: 5px; color: #93c5fd; font-weight: 600; }
+    button { color: #fff; border: none; border-radius: 6px; padding: 7px 13px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .btn-gpu { background: #059669; }
+    .btn-cpu { background: #2563eb; }
+    button:hover { filter: brightness(1.14); }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid2 video, .grid2 img { width: 100%; max-width: 100%; border-radius: 6px; display: block; background: #000; }
+    .full-img { width: 100%; border-radius: 6px; display: block; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #282d39; text-align: left; }
+    th { color: #cbd5e1; background: #14171f; font-weight: 700; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .pass { color: #34d399; font-weight: 700; }
+    a.pill { display: inline-block; margin-top: 10px; padding: 6px 12px; background: #1e293b; color: #93c5fd; border: 1px solid #334155; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 600; }
+    a.pill:hover { background: #334155; }
+    @media (max-width: 820px) {
+      body { padding: 14px; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hdr { flex-direction: column; align-items: flex-start; }
+      .grid2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <h1>LS_DYNA_CU (NVIDIA RTX 5090 GPU) vs. Standard CPU LS-DYNA &mdash; AISICO Test #2519 Crash-Movies</h1>
+      <p class="sub">
+        Direkter Vergleich unseres von Grund auf neu entwickelten <strong>Clean-Room-CUDA-FEM-Solvers (<code>LS_DYNA_CU</code>, FP64 Double Precision)</strong> auf einer <strong>NVIDIA GeForce RTX 5090</strong> gegen das klassische <strong>16-Kern-CPU-LS-DYNA</strong> &mdash; anhand identischer <code>.k</code>-Eingabedateien des realen <strong>AISICO Crash-Tests #2519</strong> (Meiser Rail 4.0 &middot; Opel Corsa B, 927,4 kg, 100,4 km/h @ 20,1&deg;, <code>1,15 s</code> / <code>760.583 Zyklen</code>) und identischer <strong>Blender 5.0 Cycles (OptiX, 64 Samples)</strong> Kameras direkt aus den kompatiblen 64-Bit-<code>d3plot</code>-Dateien.
+      </p>
+      <a class="pill" href="https://frankurueckert.github.io/MeiserFEM-Crash-Movies/" target="_blank">&rarr; Zur MeiserFEM CPU-Referenzseite (inkl. 50/100/150 km/h Parameterstudien)</a>
+      <div class="kpis">
+        <div class="kpi"><div class="v">16,8&times;</div><div class="k">Speedup RTX 5090 vs. 16-Core CPU<br><strong>13,4 min</strong> statt <strong>3 h 45 min</strong></div></div>
+        <div class="kpi"><div class="v">0,868 &#10003;</div><div class="k">ASI<sub>max</sub> @ 194,8 ms (DIN EN 16303 Tab. 7)<br>Messung 0,926 &middot; CPU 0,909</div></div>
+        <div class="kpi"><div class="v">23,1 km/h &#10003;</div><div class="k">THIV @ 135,5 ms (DIN EN 16303 Tab. 8)<br>Messung 22,6 &middot; CPU 23,4 km/h</div></div>
+        <div class="kpi"><div class="v blue">0,85 m</div><div class="k">Dyn. Durchbiegung D<sub>m</sub> (bleib. 0,68 m)<br>CPU: 0,82 m &middot; Messung: 0,70 m</div></div>
+        <div class="kpi"><div class="v">0,99892</div><div class="k">Energy Ratio nach 760.583 Zyklen<br>CPU: 1,01723 (0 Fehler/Warnungen)</div></div>
+      </div>
+    </div>
+
+    <section class="group">
+      <div class="ghdr" style="border-left:4px solid #10b981; padding-left:12px;">
+        <h2>Direkter Split-Screen-Filmvergleich: GPU <code>LS_DYNA_CU</code> (links) vs. Standard CPU <code>LS-DYNA</code> (rechts)</h2>
+        <p class="gsub">Alle 6 kalibrierten AISICO-Kameraperspektiven synchron im direkten Split-Screen (Zeitlupe 1:4,4 &amp; Echtzeit, 1&times; Wiedergabe). Identische <code>.k</code>-Eingabe, identische Blender-5.0-Cycles-Szene.</p>
+      </div>
+      
+      <div class="card">
+        <div class="hdr">
+          <div>
+            <h3>1. Kamera &bdquo;axial (3/4-Ansicht hinter der Leitplanke)&ldquo; — Side-by-Side (GPU RTX 5090 vs. CPU 16 Kerne)</h3>
+            <p>Doppel-Einschlag, Kotflügel-/Haubenfaltung, Hecksprung & Ausfahrt — direkter Synchronvergleich GPU vs. CPU &middot; Links: Zeitlupe (0.20 MB) &middot; Rechts: Echtzeit (0.12 MB)</p>
+          </div>
+          <button class="btn-gpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
+        </div>
+        <div class="grid2">
+          <div><p class="lbl-slow">Zeitlupe (1:4,4) — GPU links &middot; CPU rechts</p><video src="movies/SideBySide_Cam_Axial_Zeitlupe.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+          <div><p class="lbl-real">Echtzeit (1:1) — GPU links &middot; CPU rechts</p><video src="movies/SideBySide_Cam_Axial_Echtzeit.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hdr">
+          <div>
+            <h3>2. Kamera &bdquo;above (Vogelperspektive Kran & 2 m Messraster)&ldquo; — Side-by-Side (GPU RTX 5090 vs. CPU 16 Kerne)</h3>
+            <p>Holmausbiegung (GPU Dm = 0,85 m vs. CPU 0,82 m), Fahrzeugbahn & Gierwinkel über dem 2 m AISICO-Raster &middot; Links: Zeitlupe (0.16 MB) &middot; Rechts: Echtzeit (0.10 MB)</p>
+          </div>
+          <button class="btn-gpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
+        </div>
+        <div class="grid2">
+          <div><p class="lbl-slow">Zeitlupe (1:4,4) — GPU links &middot; CPU rechts</p><video src="movies/SideBySide_Cam_Above_Zeitlupe.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+          <div><p class="lbl-real">Echtzeit (1:1) — GPU links &middot; CPU rechts</p><video src="movies/SideBySide_Cam_Above_Echtzeit.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hdr">
+          <div>
+            <h3>3. Kamera &bdquo;rear b (Nahaufnahme Pfosten 0 / Pfosten 1)&ldquo; — Side-by-Side (GPU RTX 5090 vs. CPU 16 Kerne)</h3>
+            <p>C125-Pfostenbiegung (Pfosten 0: 59,7 vs. 59,2 cm; Pfosten 1: 71,8 vs. 69,8 cm), W-Holm-Tasche & Hecksprung &middot; Links: Zeitlupe (0.37 MB) &middot; Rechts: Echtzeit (0.19 MB)</p>
+          </div>
+          <button class="btn-gpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
+        </div>
+        <div class="grid2">
+          <div><p class="lbl-slow">Zeitlupe (1:4,4) — GPU links &middot; CPU rechts</p><video src="movies/SideBySide_Cam_RearB_Zeitlupe.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+          <div><p class="lbl-real">Echtzeit (1:1) — GPU links &middot; CPU rechts</p><video src="movies/SideBySide_Cam_RearB_Echtzeit.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hdr">
+          <div>
+            <h3>4. Kamera &bdquo;front (Tele-Frontansicht entlang der Planke)&ldquo; — Side-by-Side (GPU RTX 5090 vs. CPU 16 Kerne)</h3>
+            <p>Formstabile Fahrgastzelle, Vorderwagen-Deformation & Hinterachssprung in Gegenlichtperspektive &middot; Links: Zeitlupe (0.30 MB) &middot; Rechts: Echtzeit (0.15 MB)</p>
+          </div>
+          <button class="btn-gpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
+        </div>
+        <div class="grid2">
+          <div><p class="lbl-slow">Zeitlupe (1:4,4) — GPU links &middot; CPU rechts</p><video src="movies/SideBySide_Cam_Front_Zeitlupe.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+          <div><p class="lbl-real">Echtzeit (1:1) — GPU links &middot; CPU rechts</p><video src="movies/SideBySide_Cam_Front_Echtzeit.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hdr">
+          <div>
+            <h3>5. Kamera &bdquo;rear (Heckansicht entlang der Schutzplanke)&ldquo; — Side-by-Side (GPU RTX 5090 vs. CPU 16 Kerne)</h3>
+            <p>Hinterachs-Einschlag, bleibende Holmausbiegung (GPU 0,68 m vs. CPU 0,66 m) & Ausfahrtwinkel &middot; Links: Zeitlupe (0.32 MB) &middot; Rechts: Echtzeit (0.17 MB)</p>
+          </div>
+          <button class="btn-gpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
+        </div>
+        <div class="grid2">
+          <div><p class="lbl-slow">Zeitlupe (1:4,4) — GPU links &middot; CPU rechts</p><video src="movies/SideBySide_Cam_Rear_Zeitlupe.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+          <div><p class="lbl-real">Echtzeit (1:1) — GPU links &middot; CPU rechts</p><video src="movies/SideBySide_Cam_Rear_Echtzeit.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hdr">
+          <div>
+            <h3>6. Kamera &bdquo;on board (Innenraum-Kamera Fahrersitz)&ldquo; — Side-by-Side (GPU RTX 5090 vs. CPU 16 Kerne)</h3>
+            <p>Sicht aus der Kabine: formstabile A-Säule, Windschutzscheibe & gedämpfte Umlenkung &middot; Links: Zeitlupe (0.51 MB) &middot; Rechts: Echtzeit (0.25 MB)</p>
+          </div>
+          <button class="btn-gpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
+        </div>
+        <div class="grid2">
+          <div><p class="lbl-slow">Zeitlupe (1:4,4) — GPU links &middot; CPU rechts</p><video src="movies/SideBySide_Cam_OnBoard_Zeitlupe.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+          <div><p class="lbl-real">Echtzeit (1:1) — GPU links &middot; CPU rechts</p><video src="movies/SideBySide_Cam_OnBoard_Echtzeit.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section class="group">
+      <div class="ghdr" style="border-left:4px solid #3b82f6; padding-left:12px;">
+        <h2>GPU-Einzelvideos (<code>LS_DYNA_CU</code> auf RTX 5090 &mdash; alle 6 AISICO-Kameras)</h2>
+        <p class="gsub">Vollbild-Aufnahmen des reinen GPU-Rechenlaufs mit AISICO-Zeitstempel <code>T=0.000s</code> ab Erstkontakt.</p>
+      </div>
+      
+      <div class="card">
+        <div class="hdr">
+          <div>
+            <h3>1. GPU-Einzelansicht &bdquo;axial (3/4-Ansicht hinter der Leitplanke)&ldquo; (LS_DYNA_CU &middot; RTX 5090 FP64)</h3>
+            <p>Links: Zeitlupe (0.24 MB) &middot; Rechts: Echtzeit (0.14 MB) &middot; 1&times; Wiedergabe</p>
+          </div>
+          <button class="btn-cpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
+        </div>
+        <div class="grid2">
+          <div><p class="lbl-slow">Zeitlupe (1:4,4)</p><video src="movies/GPU_Test2519_Cam_Axial_Zeitlupe.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+          <div><p class="lbl-real">Echtzeit (Normalgeschwindigkeit)</p><video src="movies/GPU_Test2519_Cam_Axial_Echtzeit.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hdr">
+          <div>
+            <h3>2. GPU-Einzelansicht &bdquo;above (Vogelperspektive Kran & 2 m Messraster)&ldquo; (LS_DYNA_CU &middot; RTX 5090 FP64)</h3>
+            <p>Links: Zeitlupe (0.20 MB) &middot; Rechts: Echtzeit (0.11 MB) &middot; 1&times; Wiedergabe</p>
+          </div>
+          <button class="btn-cpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
+        </div>
+        <div class="grid2">
+          <div><p class="lbl-slow">Zeitlupe (1:4,4)</p><video src="movies/GPU_Test2519_Cam_Above_Zeitlupe.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+          <div><p class="lbl-real">Echtzeit (Normalgeschwindigkeit)</p><video src="movies/GPU_Test2519_Cam_Above_Echtzeit.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hdr">
+          <div>
+            <h3>3. GPU-Einzelansicht &bdquo;rear b (Nahaufnahme Pfosten 0 / Pfosten 1)&ldquo; (LS_DYNA_CU &middot; RTX 5090 FP64)</h3>
+            <p>Links: Zeitlupe (0.37 MB) &middot; Rechts: Echtzeit (0.20 MB) &middot; 1&times; Wiedergabe</p>
+          </div>
+          <button class="btn-cpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
+        </div>
+        <div class="grid2">
+          <div><p class="lbl-slow">Zeitlupe (1:4,4)</p><video src="movies/GPU_Test2519_Cam_RearB_Zeitlupe.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+          <div><p class="lbl-real">Echtzeit (Normalgeschwindigkeit)</p><video src="movies/GPU_Test2519_Cam_RearB_Echtzeit.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hdr">
+          <div>
+            <h3>4. GPU-Einzelansicht &bdquo;front (Tele-Frontansicht entlang der Planke)&ldquo; (LS_DYNA_CU &middot; RTX 5090 FP64)</h3>
+            <p>Links: Zeitlupe (0.31 MB) &middot; Rechts: Echtzeit (0.16 MB) &middot; 1&times; Wiedergabe</p>
+          </div>
+          <button class="btn-cpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
+        </div>
+        <div class="grid2">
+          <div><p class="lbl-slow">Zeitlupe (1:4,4)</p><video src="movies/GPU_Test2519_Cam_Front_Zeitlupe.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+          <div><p class="lbl-real">Echtzeit (Normalgeschwindigkeit)</p><video src="movies/GPU_Test2519_Cam_Front_Echtzeit.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hdr">
+          <div>
+            <h3>5. GPU-Einzelansicht &bdquo;rear (Heckansicht entlang der Schutzplanke)&ldquo; (LS_DYNA_CU &middot; RTX 5090 FP64)</h3>
+            <p>Links: Zeitlupe (0.33 MB) &middot; Rechts: Echtzeit (0.17 MB) &middot; 1&times; Wiedergabe</p>
+          </div>
+          <button class="btn-cpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
+        </div>
+        <div class="grid2">
+          <div><p class="lbl-slow">Zeitlupe (1:4,4)</p><video src="movies/GPU_Test2519_Cam_Rear_Zeitlupe.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+          <div><p class="lbl-real">Echtzeit (Normalgeschwindigkeit)</p><video src="movies/GPU_Test2519_Cam_Rear_Echtzeit.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hdr">
+          <div>
+            <h3>6. GPU-Einzelansicht &bdquo;on board (Innenraum-Kamera Fahrersitz)&ldquo; (LS_DYNA_CU &middot; RTX 5090 FP64)</h3>
+            <p>Links: Zeitlupe (0.79 MB) &middot; Rechts: Echtzeit (0.37 MB) &middot; 1&times; Wiedergabe</p>
+          </div>
+          <button class="btn-cpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
+        </div>
+        <div class="grid2">
+          <div><p class="lbl-slow">Zeitlupe (1:4,4)</p><video src="movies/GPU_Test2519_Cam_OnBoard_Zeitlupe.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+          <div><p class="lbl-real">Echtzeit (Normalgeschwindigkeit)</p><video src="movies/GPU_Test2519_Cam_OnBoard_Echtzeit.mp4#t=0.001" controls playsinline preload="metadata"></video></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section class="group">
+      <div class="ghdr" style="border-left:4px solid #f59e0b; padding-left:12px;">
+        <h2>Hochaufl&ouml;sende Blender-5.0-Cycles-Standbilder &amp; 4-Phasen-Crashverlauf</h2>
+        <p class="gsub">Klick auf ein Bild &ouml;ffnet die volle Aufl&ouml;sung. Peak-Verformung bei <code>t = 240 ms</code> (&plus;188 ms nach Erstkontakt) &uuml;ber alle 6 Kameras sowie 4-Phasen-Vergleich.</p>
+      </div>
+      <div class="card">
+        <div class="grid2">
+          <a href="renders/SideBySide_Still_Cam_Axial_240ms.jpg" target="_blank"><img src="renders/SideBySide_Still_Cam_Axial_240ms.jpg" alt="Side-by-Side Cam_Axial 240 ms" /></a>
+          <a href="renders/SideBySide_Still_Cam_Above_240ms.jpg" target="_blank"><img src="renders/SideBySide_Still_Cam_Above_240ms.jpg" alt="Side-by-Side Cam_Above 240 ms" /></a>
+          <a href="renders/SideBySide_Still_Cam_RearB_240ms.jpg" target="_blank"><img src="renders/SideBySide_Still_Cam_RearB_240ms.jpg" alt="Side-by-Side Cam_RearB 240 ms" /></a>
+          <a href="renders/SideBySide_Still_Cam_Front_240ms.jpg" target="_blank"><img src="renders/SideBySide_Still_Cam_Front_240ms.jpg" alt="Side-by-Side Cam_Front 240 ms" /></a>
+          <a href="renders/SideBySide_Still_Cam_Rear_240ms.jpg" target="_blank"><img src="renders/SideBySide_Still_Cam_Rear_240ms.jpg" alt="Side-by-Side Cam_Rear 240 ms" /></a>
+          <a href="renders/SideBySide_Still_Cam_OnBoard_240ms.jpg" target="_blank"><img src="renders/SideBySide_Still_Cam_OnBoard_240ms.jpg" alt="Side-by-Side Cam_OnBoard 240 ms" /></a>
+        </div>
+        <a href="renders/compare_04_sequence_axial_4step.png" target="_blank"><img class="full-img" src="renders/compare_04_sequence_axial_4step.png" alt="4-Phasen-Verlauf Cam_Axial" /></a>
+        <a href="renders/compare_05_sequence_above_4step.png" target="_blank"><img class="full-img" src="renders/compare_05_sequence_above_4step.png" alt="4-Phasen-Verlauf Cam_Above" /></a>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section class="group">
+      <div class="ghdr" style="border-left:4px solid #a855f7; padding-left:12px;">
+        <h2>Quantitative Validierung: GPU vs. CPU LS-DYNA vs. Messung AISICO #2519 (DIN EN 16303)</h2>
+        <p class="gsub">300-DPI-Vergleichsdiagramme (Laufzeit-Speedup, Energiebilanz, ASI/THIV, Leitplanken- &amp; Pfostenverformung) sowie die originalen MeiserFEM-Validierungsplots des GPU-Laufs.</p>
+      </div>
+
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>Kennwert (AISICO Test #2519 &middot; 1,15 s)</th>
+              <th class="num">Messung AISICO #2519</th>
+              <th class="num">CPU LS-DYNA (16 Kerne)</th>
+              <th class="num">GPU LS_DYNA_CU (RTX 5090)</th>
+              <th>Bewertung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Rechenzeit (760.583 Zyklen)</strong></td><td class="num">&mdash;</td><td class="num">13.554 s (3 h 45 min)</td><td class="num"><strong>806 s (13,4 min)</strong></td><td class="pass">16,8&times; schneller</td></tr>
+            <tr><td><strong>Energy Ratio (E<sub>tot</sub> / E<sub>0</sub>)</strong></td><td class="num">&mdash;</td><td class="num">1,01723</td><td class="num"><strong>0,99892</strong></td><td class="pass">0,11 % Abweichung</td></tr>
+            <tr><td><strong>ASI (DIN EN 16303 Tab. 7)</strong></td><td class="num">0,926 (@ 210 ms)</td><td class="num">0,909 (@ 192,1 ms)</td><td class="num"><strong>0,868 (@ 194,8 ms)</strong></td><td class="pass">PASS (&Delta; = &minus;0,058, zul. &plusmn;0,10)</td></tr>
+            <tr><td><strong>THIV (DIN EN 16303 Tab. 8)</strong></td><td class="num">22,6 km/h (@ 132 ms)</td><td class="num">23,4 km/h (@ 137,1 ms)</td><td class="num"><strong>23,1 km/h (@ 135,5 ms)</strong></td><td class="pass">PASS (&Delta; = +0,5 km/h, zul. &plusmn;3,0)</td></tr>
+            <tr><td><strong>Dyn. Durchbiegung D<sub>m</sub></strong></td><td class="num">0,70 m</td><td class="num">0,82 m</td><td class="num"><strong>0,85 m</strong></td><td>Pfosten 0: 59,7 vs. 59,2 cm</td></tr>
+            <tr><td><strong>Bleibende Durchbiegung</strong></td><td class="num">0,60 m</td><td class="num">0,66 m</td><td class="num"><strong>0,68 m</strong></td><td>Deformierte L&auml;nge: 16,9 m (Mess. 16,0 m)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Direktvergleich GPU vs. CPU vs. Messung (300 DPI)</h3>
+        <div class="grid2">
+          <a href="plots/01_benchmark_speedup.png" target="_blank"><img src="plots/01_benchmark_speedup.png" alt="Benchmark Speedup" /></a>
+          <a href="plots/02_energy_balance_gpu_vs_cpu.png" target="_blank"><img src="plots/02_energy_balance_gpu_vs_cpu.png" alt="Energiebilanz GPU vs CPU" /></a>
+          <a href="plots/03_din_en_16303_asi_thiv.png" target="_blank"><img src="plots/03_din_en_16303_asi_thiv.png" alt="DIN EN 16303 ASI und THIV" /></a>
+          <a href="plots/04_guardrail_deflection_comparison.png" target="_blank"><img src="plots/04_guardrail_deflection_comparison.png" alt="Leitplanken- und Pfostenverformung" /></a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Originale MeiserFEM DIN-EN-16303-Validierungsplots (direkt aus den GPU-<code>d3plot</code>/<code>nodout</code>-Daten)</h3>
+        <div class="grid2">
+          <a href="validation/T2519_ASI_Sim_vs_Messung.png" target="_blank"><img src="validation/T2519_ASI_Sim_vs_Messung.png" alt="GPU ASI Validierung" /></a>
+          <a href="validation/T2519_THIV_Sim_vs_Messung.png" target="_blank"><img src="validation/T2519_THIV_Sim_vs_Messung.png" alt="GPU THIV Validierung" /></a>
+          <a href="validation/T2519_Beschleunigungen_Sim_vs_Messung.png" target="_blank"><img src="validation/T2519_Beschleunigungen_Sim_vs_Messung.png" alt="GPU Beschleunigungen CFC13" /></a>
+          <a href="validation/T2519_Gierwinkel_Sim_vs_Messung.png" target="_blank"><img src="validation/T2519_Gierwinkel_Sim_vs_Messung.png" alt="GPU Gierwinkel" /></a>
+          <a href="validation/T2519_Leitplankenverformung_Pfosten.png" target="_blank"><img src="validation/T2519_Leitplankenverformung_Pfosten.png" alt="GPU Pfostenverformung" /></a>
+          <a href="validation/T2519_Draufsicht_Holmausbiegung.png" target="_blank"><img src="validation/T2519_Draufsicht_Holmausbiegung.png" alt="GPU Draufsicht Holmausbiegung" /></a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    document.querySelectorAll('video').forEach((v, idx) => {
+      v.loop = false;
+      if (idx === 0) {
+        v.muted = true;
+        v.play().catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>

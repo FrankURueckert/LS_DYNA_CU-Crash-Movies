@@ -1,0 +1,104 @@
+{
+  "simulation": {
+    "asiMax": 0.868,
+    "asiTimeMs": 194.8,
+    "asiPeak1": 0.639,
+    "asiPeak1TimeMs": 94.9,
+    "thivKmh": 23.1,
+    "flightTimeMs": 135.5,
+    "axMinG_CFC13": -13.35,
+    "ayMaxG_CFC13": 6.76,
+    "yawAt0p80sDeg": -24.48,
+    "yawAt0p85sDeg": -27.21,
+    "dynamicDeflectionM": 0.85,
+    "permanentDeflectionM": 0.68,
+    "workingWidthM": 8.21,
+    "deformedLengthM": 16.9,
+    "posts": {
+      "-3": {
+        "xMm": 14000.0,
+        "dynCm": 0.8,
+        "permCm": 0.2
+      },
+      "-2": {
+        "xMm": 10000.0,
+        "dynCm": 2.9,
+        "permCm": 1.7
+      },
+      "-1": {
+        "xMm": 6000.0,
+        "dynCm": 17.9,
+        "permCm": 14.8
+      },
+      "0": {
+        "xMm": 2000.0,
+        "dynCm": 59.7,
+        "permCm": 55.2
+      },
+      "1": {
+        "xMm": -2000.0,
+        "dynCm": 71.8,
+        "permCm": 68.0
+      },
+      "2": {
+        "xMm": -6000.0,
+        "dynCm": 29.6,
+        "permCm": 23.2
+      },
+      "3": {
+        "xMm": -10000.0,
+        "dynCm": 2.8,
+        "permCm": 1.4
+      },
+      "4": {
+        "xMm": -14000.0,
+        "dynCm": 0.5,
+        "permCm": -0.3
+      }
+    },
+    "frontLeftHubBeamsBrokenFraction": 1.0,
+    "frontLeftWheelDetachTimeMs": 149.8,
+    "frontTrackChangeM": 2.481,
+    "tailgateMaxShapeDeviationMm": 17.6,
+    "energyRatio": 0.998916,
+    "massKg": 927.4,
+    "cg": {
+      "cgBehindFrontAxleMm": 863.0,
+      "cgHeightMm": 454.1,
+      "accelCenterNid": 35175,
+      "accelFrontNid": 35156,
+      "accelRearNid": 35194,
+      "accelPatchNodeCount": 11
+    }
+  },
+  "dinEn16303": {
+    "asiDelta": -0.058,
+    "asiLimitAbs": 0.1,
+    "asiTimeDeltaMs": -15.2,
+    "asiTimeLimitMs": 50.0,
+    "asiTab7Pass": true,
+    "thivDeltaKmh": 0.5,
+    "thivLimitKmh": 3.0,
+    "thivTimeDeltaMs": 3.5,
+    "thivTimeLimitMs": 50.0,
+    "thivTab8Pass": true
+  },
+  "measured": {
+    "asiMax": 0.926,
+    "asiTimeMs": 210.0,
+    "thivKmh": 22.6,
+    "flightTimeMs": 132.0,
+    "dynamicDeflectionM": 0.7,
+    "permanentDeflectionM": 0.6,
+    "workingWidthM": 0.8,
+    "deformedLengthM": 16.0,
+    "postsPermCm": {
+      "-2": 0.0,
+      "-1": 2.0,
+      "0": 28.0,
+      "1": 55.0,
+      "2": 2.0,
+      "3": 0.0
+    }
+  }
+}

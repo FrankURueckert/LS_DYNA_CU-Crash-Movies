@@ -1,0 +1,150 @@
+{
+  "sbs": {
+    "Cam_Axial": {
+      "Zeitlupe": {
+        "file": "movies/SideBySide_Cam_Axial_Zeitlupe.mp4",
+        "frames": 77,
+        "mb": 0.2
+      },
+      "Echtzeit": {
+        "file": "movies/SideBySide_Cam_Axial_Echtzeit.mp4",
+        "frames": 69,
+        "mb": 0.12
+      }
+    },
+    "Cam_Above": {
+      "Zeitlupe": {
+        "file": "movies/SideBySide_Cam_Above_Zeitlupe.mp4",
+        "frames": 77,
+        "mb": 0.16
+      },
+      "Echtzeit": {
+        "file": "movies/SideBySide_Cam_Above_Echtzeit.mp4",
+        "frames": 69,
+        "mb": 0.1
+      }
+    },
+    "Cam_RearB": {
+      "Zeitlupe": {
+        "file": "movies/SideBySide_Cam_RearB_Zeitlupe.mp4",
+        "frames": 77,
+        "mb": 0.37
+      },
+      "Echtzeit": {
+        "file": "movies/SideBySide_Cam_RearB_Echtzeit.mp4",
+        "frames": 69,
+        "mb": 0.19
+      }
+    },
+    "Cam_Front": {
+      "Zeitlupe": {
+        "file": "movies/SideBySide_Cam_Front_Zeitlupe.mp4",
+        "frames": 77,
+        "mb": 0.3
+      },
+      "Echtzeit": {
+        "file": "movies/SideBySide_Cam_Front_Echtzeit.mp4",
+        "frames": 69,
+        "mb": 0.15
+      }
+    },
+    "Cam_Rear": {
+      "Zeitlupe": {
+        "file": "movies/SideBySide_Cam_Rear_Zeitlupe.mp4",
+        "frames": 77,
+        "mb": 0.32
+      },
+      "Echtzeit": {
+        "file": "movies/SideBySide_Cam_Rear_Echtzeit.mp4",
+        "frames": 69,
+        "mb": 0.17
+      }
+    },
+    "Cam_OnBoard": {
+      "Zeitlupe": {
+        "file": "movies/SideBySide_Cam_OnBoard_Zeitlupe.mp4",
+        "frames": 77,
+        "mb": 0.51
+      },
+      "Echtzeit": {
+        "file": "movies/SideBySide_Cam_OnBoard_Echtzeit.mp4",
+        "frames": 69,
+        "mb": 0.25
+      }
+    }
+  },
+  "solo": {
+    "Cam_Axial": {
+      "Zeitlupe": {
+        "file": "movies/GPU_Test2519_Cam_Axial_Zeitlupe.mp4",
+        "frames": 77,
+        "mb": 0.24
+      },
+      "Echtzeit": {
+        "file": "movies/GPU_Test2519_Cam_Axial_Echtzeit.mp4",
+        "frames": 69,
+        "mb": 0.14
+      }
+    },
+    "Cam_Above": {
+      "Zeitlupe": {
+        "file": "movies/GPU_Test2519_Cam_Above_Zeitlupe.mp4",
+        "frames": 77,
+        "mb": 0.2
+      },
+      "Echtzeit": {
+        "file": "movies/GPU_Test2519_Cam_Above_Echtzeit.mp4",
+        "frames": 69,
+        "mb": 0.11
+      }
+    },
+    "Cam_RearB": {
+      "Zeitlupe": {
+        "file": "movies/GPU_Test2519_Cam_RearB_Zeitlupe.mp4",
+        "frames": 77,
+        "mb": 0.37
+      },
+      "Echtzeit": {
+        "file": "movies/GPU_Test2519_Cam_RearB_Echtzeit.mp4",
+        "frames": 69,
+        "mb": 0.2
+      }
+    },
+    "Cam_Front": {
+      "Zeitlupe": {
+        "file": "movies/GPU_Test2519_Cam_Front_Zeitlupe.mp4",
+        "frames": 77,
+        "mb": 0.31
+      },
+      "Echtzeit": {
+        "file": "movies/GPU_Test2519_Cam_Front_Echtzeit.mp4",
+        "frames": 69,
+        "mb": 0.16
+      }
+    },
+    "Cam_Rear": {
+      "Zeitlupe": {
+        "file": "movies/GPU_Test2519_Cam_Rear_Zeitlupe.mp4",
+        "frames": 77,
+        "mb": 0.33
+      },
+      "Echtzeit": {
+        "file": "movies/GPU_Test2519_Cam_Rear_Echtzeit.mp4",
+        "frames": 69,
+        "mb": 0.17
+      }
+    },
+    "Cam_OnBoard": {
+      "Zeitlupe": {
+        "file": "movies/GPU_Test2519_Cam_OnBoard_Zeitlupe.mp4",
+        "frames": 77,
+        "mb": 0.79
+      },
+      "Echtzeit": {
+        "file": "movies/GPU_Test2519_Cam_OnBoard_Echtzeit.mp4",
+        "frames": 69,
+        "mb": 0.37
+      }
+    }
+  }
+}
