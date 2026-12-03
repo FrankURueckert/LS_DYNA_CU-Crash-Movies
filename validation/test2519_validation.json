@@ -1,66 +1,66 @@
 {
   "simulation": {
-    "asiMax": 0.868,
-    "asiTimeMs": 194.8,
-    "asiPeak1": 0.639,
+    "asiMax": 0.957,
+    "asiTimeMs": 189.7,
+    "asiPeak1": 0.615,
     "asiPeak1TimeMs": 94.9,
-    "thivKmh": 23.1,
+    "thivKmh": 23.9,
     "flightTimeMs": 135.5,
-    "axMinG_CFC13": -13.35,
-    "ayMaxG_CFC13": 6.76,
-    "yawAt0p80sDeg": -24.48,
-    "yawAt0p85sDeg": -27.21,
-    "dynamicDeflectionM": 0.85,
+    "axMinG_CFC13": -15.2,
+    "ayMaxG_CFC13": 8.2,
+    "yawAt0p80sDeg": 29.45,
+    "yawAt0p85sDeg": 31.25,
+    "dynamicDeflectionM": 0.82,
     "permanentDeflectionM": 0.68,
-    "workingWidthM": 8.21,
-    "deformedLengthM": 16.9,
+    "workingWidthM": 0.86,
+    "deformedLengthM": 17.7,
     "posts": {
       "-3": {
         "xMm": 14000.0,
-        "dynCm": 0.8,
+        "dynCm": 0.5,
         "permCm": 0.2
       },
       "-2": {
         "xMm": 10000.0,
-        "dynCm": 2.9,
-        "permCm": 1.7
+        "dynCm": 3.5,
+        "permCm": 2.1
       },
       "-1": {
         "xMm": 6000.0,
-        "dynCm": 17.9,
+        "dynCm": 18.1,
         "permCm": 14.8
       },
       "0": {
         "xMm": 2000.0,
-        "dynCm": 59.7,
-        "permCm": 55.2
+        "dynCm": 57.6,
+        "permCm": 52.2
       },
       "1": {
         "xMm": -2000.0,
-        "dynCm": 71.8,
-        "permCm": 68.0
+        "dynCm": 70.0,
+        "permCm": 56.8
       },
       "2": {
         "xMm": -6000.0,
-        "dynCm": 29.6,
-        "permCm": 23.2
+        "dynCm": 28.3,
+        "permCm": 22.4
       },
       "3": {
         "xMm": -10000.0,
-        "dynCm": 2.8,
-        "permCm": 1.4
+        "dynCm": 2.4,
+        "permCm": 1.8
       },
       "4": {
         "xMm": -14000.0,
-        "dynCm": 0.5,
-        "permCm": -0.3
+        "dynCm": 0.4,
+        "permCm": -0.6
       }
     },
-    "frontLeftHubBeamsBrokenFraction": 1.0,
-    "frontLeftWheelDetachTimeMs": 149.8,
-    "frontTrackChangeM": 2.481,
-    "tailgateMaxShapeDeviationMm": 17.6,
-    "energyRatio": 0.998916,
+    "frontLeftHubBeamsBrokenFraction": 0.43,
+    "frontLeftWheelDetachTimeMs": null,
+    "frontTrackChangeM": 0.238,
+    "tailgateMaxShapeDeviationMm": 15.7,
+    "energyRatio": 0.999583,
     "massKg": 927.4,
     "cg": {
       "cgBehindFrontAxleMm": 863.0,
@@ -72,12 +72,12 @@
     }
   },
   "dinEn16303": {
-    "asiDelta": -0.058,
+    "asiDelta": 0.031,
     "asiLimitAbs": 0.1,
-    "asiTimeDeltaMs": -15.2,
+    "asiTimeDeltaMs": -20.3,
     "asiTimeLimitMs": 50.0,
     "asiTab7Pass": true,
-    "thivDeltaKmh": 0.5,
+    "thivDeltaKmh": 1.27,
     "thivLimitKmh": 3.0,
     "thivTimeDeltaMs": 3.5,
     "thivTimeLimitMs": 50.0,

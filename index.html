@@ -55,11 +55,11 @@
       </p>
       <a class="pill" href="https://frankurueckert.github.io/MeiserFEM-Crash-Movies/" target="_blank">&rarr; Zur MeiserFEM CPU-Referenzseite (inkl. 50/100/150 km/h Parameterstudien)</a>
       <div class="kpis">
-        <div class="kpi"><div class="v">16,8&times;</div><div class="k">Speedup RTX 5090 vs. 16-Core CPU<br><strong>13,4 min</strong> statt <strong>3 h 45 min</strong></div></div>
-        <div class="kpi"><div class="v">0,868 &#10003;</div><div class="k">ASI<sub>max</sub> @ 194,8 ms (DIN EN 16303 Tab. 7)<br>Messung 0,926 &middot; CPU 0,909</div></div>
-        <div class="kpi"><div class="v">23,1 km/h &#10003;</div><div class="k">THIV @ 135,5 ms (DIN EN 16303 Tab. 8)<br>Messung 22,6 &middot; CPU 23,4 km/h</div></div>
-        <div class="kpi"><div class="v blue">0,85 m</div><div class="k">Dyn. Durchbiegung D<sub>m</sub> (bleib. 0,68 m)<br>CPU: 0,82 m &middot; Messung: 0,70 m</div></div>
-        <div class="kpi"><div class="v">0,99892</div><div class="k">Energy Ratio nach 760.583 Zyklen<br>CPU: 1,01723 (0 Fehler/Warnungen)</div></div>
+        <div class="kpi"><div class="v">7,9&times;</div><div class="k">Speedup RTX 5090 vs. 16-Core CPU<br><strong>28,7 min</strong> statt <strong>3 h 45 min</strong> (v1.1)</div></div>
+        <div class="kpi"><div class="v">0,957 &#10003;</div><div class="k">ASI<sub>max</sub> @ 189,7 ms (DIN EN 16303 Tab. 7)<br>Messung 0,926 (&Delta; = +0,031) &middot; Klasse A</div></div>
+        <div class="kpi"><div class="v">23,9 km/h &#10003;</div><div class="k">THIV @ 135,5 ms (DIN EN 16303 Tab. 8)<br>Messung 22,6 &middot; CPU 23,4 km/h</div></div>
+        <div class="kpi"><div class="v blue">0,82 m</div><div class="k">Dyn. Durchbiegung D<sub>m</sub> (W<sub>m</sub> = 0,86 m)<br>CPU: 0,82 m &middot; Messung: 0,70 / 0,80 m</div></div>
+        <div class="kpi"><div class="v">0,99958</div><div class="k">Energy Ratio nach 760.583 Zyklen<br>CPU: 1,01723 (0 Fehler/Warnungen)</div></div>
       </div>
     </div>
 
@@ -73,7 +73,7 @@
         <div class="hdr">
           <div>
             <h3>1. Kamera &bdquo;axial (3/4-Ansicht hinter der Leitplanke)&ldquo; — Side-by-Side (GPU RTX 5090 vs. CPU 16 Kerne)</h3>
-            <p>Doppel-Einschlag, Kotflügel-/Haubenfaltung, Hecksprung & Ausfahrt — direkter Synchronvergleich GPU vs. CPU &middot; Links: Zeitlupe (0.20 MB) &middot; Rechts: Echtzeit (0.12 MB)</p>
+            <p>Doppel-Einschlag, Kotflügel-/Haubenfaltung, Hecksprung & positive Ausfahrt — direkter Synchronvergleich GPU v1.1 vs. CPU &middot; Links: Zeitlupe (0.41 MB) &middot; Rechts: Echtzeit (0.12 MB)</p>
           </div>
           <button class="btn-gpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
         </div>
@@ -86,7 +86,7 @@
         <div class="hdr">
           <div>
             <h3>2. Kamera &bdquo;above (Vogelperspektive Kran & 2 m Messraster)&ldquo; — Side-by-Side (GPU RTX 5090 vs. CPU 16 Kerne)</h3>
-            <p>Holmausbiegung (GPU Dm = 0,85 m vs. CPU 0,82 m), Fahrzeugbahn & Gierwinkel über dem 2 m AISICO-Raster &middot; Links: Zeitlupe (0.16 MB) &middot; Rechts: Echtzeit (0.10 MB)</p>
+            <p>Holmausbiegung (GPU Dm = 0,82 m vs. CPU 0,82 m), Fahrzeugbahn & positiver Ausfahrt-Gierwinkel über dem 2 m AISICO-Raster &middot; Links: Zeitlupe (0.34 MB) &middot; Rechts: Echtzeit (0.09 MB)</p>
           </div>
           <button class="btn-gpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
         </div>
@@ -99,7 +99,7 @@
         <div class="hdr">
           <div>
             <h3>3. Kamera &bdquo;rear b (Nahaufnahme Pfosten 0 / Pfosten 1)&ldquo; — Side-by-Side (GPU RTX 5090 vs. CPU 16 Kerne)</h3>
-            <p>C125-Pfostenbiegung (Pfosten 0: 59,7 vs. 59,2 cm; Pfosten 1: 71,8 vs. 69,8 cm), W-Holm-Tasche & Hecksprung &middot; Links: Zeitlupe (0.37 MB) &middot; Rechts: Echtzeit (0.19 MB)</p>
+            <p>C125-Pfostenbiegung (Pfosten 1: 70,0 dyn. / 56,8 cm bleib. vs. Messung 55,0 cm), W-Holm-Tasche & Hecksprung &middot; Links: Zeitlupe (0.78 MB) &middot; Rechts: Echtzeit (0.19 MB)</p>
           </div>
           <button class="btn-gpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
         </div>
@@ -112,7 +112,7 @@
         <div class="hdr">
           <div>
             <h3>4. Kamera &bdquo;front (Tele-Frontansicht entlang der Planke)&ldquo; — Side-by-Side (GPU RTX 5090 vs. CPU 16 Kerne)</h3>
-            <p>Formstabile Fahrgastzelle, Vorderwagen-Deformation & Hinterachssprung in Gegenlichtperspektive &middot; Links: Zeitlupe (0.30 MB) &middot; Rechts: Echtzeit (0.15 MB)</p>
+            <p>Formstabile Fahrgastzelle, Vorderwagen-Deformation & Hinterachssprung in Gegenlichtperspektive &middot; Links: Zeitlupe (0.66 MB) &middot; Rechts: Echtzeit (0.16 MB)</p>
           </div>
           <button class="btn-gpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
         </div>
@@ -125,7 +125,7 @@
         <div class="hdr">
           <div>
             <h3>5. Kamera &bdquo;rear (Heckansicht entlang der Schutzplanke)&ldquo; — Side-by-Side (GPU RTX 5090 vs. CPU 16 Kerne)</h3>
-            <p>Hinterachs-Einschlag, bleibende Holmausbiegung (GPU 0,68 m vs. CPU 0,66 m) & Ausfahrtwinkel &middot; Links: Zeitlupe (0.32 MB) &middot; Rechts: Echtzeit (0.17 MB)</p>
+            <p>Hinterachs-Einschlag, bleibende Holmausbiegung (GPU 0,68 m vs. CPU 0,66 m) & stabiler Ausfahrtwinkel &middot; Links: Zeitlupe (0.67 MB) &middot; Rechts: Echtzeit (0.17 MB)</p>
           </div>
           <button class="btn-gpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
         </div>
@@ -138,7 +138,7 @@
         <div class="hdr">
           <div>
             <h3>6. Kamera &bdquo;on board (Innenraum-Kamera Fahrersitz)&ldquo; — Side-by-Side (GPU RTX 5090 vs. CPU 16 Kerne)</h3>
-            <p>Sicht aus der Kabine: formstabile A-Säule, Windschutzscheibe & gedämpfte Umlenkung &middot; Links: Zeitlupe (0.51 MB) &middot; Rechts: Echtzeit (0.25 MB)</p>
+            <p>Sicht aus der Kabine: formstabile A-Säule, Windschutzscheibe & gedämpfte Umlenkung &middot; Links: Zeitlupe (1.07 MB) &middot; Rechts: Echtzeit (0.24 MB)</p>
           </div>
           <button class="btn-gpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
         </div>
@@ -161,7 +161,7 @@
         <div class="hdr">
           <div>
             <h3>1. GPU-Einzelansicht &bdquo;axial (3/4-Ansicht hinter der Leitplanke)&ldquo; (LS_DYNA_CU &middot; RTX 5090 FP64)</h3>
-            <p>Links: Zeitlupe (0.24 MB) &middot; Rechts: Echtzeit (0.14 MB) &middot; 1&times; Wiedergabe</p>
+            <p>Links: Zeitlupe (0.50 MB) &middot; Rechts: Echtzeit (0.14 MB) &middot; 1&times; Wiedergabe</p>
           </div>
           <button class="btn-cpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
         </div>
@@ -174,7 +174,7 @@
         <div class="hdr">
           <div>
             <h3>2. GPU-Einzelansicht &bdquo;above (Vogelperspektive Kran & 2 m Messraster)&ldquo; (LS_DYNA_CU &middot; RTX 5090 FP64)</h3>
-            <p>Links: Zeitlupe (0.20 MB) &middot; Rechts: Echtzeit (0.11 MB) &middot; 1&times; Wiedergabe</p>
+            <p>Links: Zeitlupe (0.40 MB) &middot; Rechts: Echtzeit (0.11 MB) &middot; 1&times; Wiedergabe</p>
           </div>
           <button class="btn-cpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
         </div>
@@ -187,7 +187,7 @@
         <div class="hdr">
           <div>
             <h3>3. GPU-Einzelansicht &bdquo;rear b (Nahaufnahme Pfosten 0 / Pfosten 1)&ldquo; (LS_DYNA_CU &middot; RTX 5090 FP64)</h3>
-            <p>Links: Zeitlupe (0.37 MB) &middot; Rechts: Echtzeit (0.20 MB) &middot; 1&times; Wiedergabe</p>
+            <p>Links: Zeitlupe (0.76 MB) &middot; Rechts: Echtzeit (0.19 MB) &middot; 1&times; Wiedergabe</p>
           </div>
           <button class="btn-cpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
         </div>
@@ -200,7 +200,7 @@
         <div class="hdr">
           <div>
             <h3>4. GPU-Einzelansicht &bdquo;front (Tele-Frontansicht entlang der Planke)&ldquo; (LS_DYNA_CU &middot; RTX 5090 FP64)</h3>
-            <p>Links: Zeitlupe (0.31 MB) &middot; Rechts: Echtzeit (0.16 MB) &middot; 1&times; Wiedergabe</p>
+            <p>Links: Zeitlupe (0.72 MB) &middot; Rechts: Echtzeit (0.17 MB) &middot; 1&times; Wiedergabe</p>
           </div>
           <button class="btn-cpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
         </div>
@@ -213,7 +213,7 @@
         <div class="hdr">
           <div>
             <h3>5. GPU-Einzelansicht &bdquo;rear (Heckansicht entlang der Schutzplanke)&ldquo; (LS_DYNA_CU &middot; RTX 5090 FP64)</h3>
-            <p>Links: Zeitlupe (0.33 MB) &middot; Rechts: Echtzeit (0.17 MB) &middot; 1&times; Wiedergabe</p>
+            <p>Links: Zeitlupe (0.70 MB) &middot; Rechts: Echtzeit (0.17 MB) &middot; 1&times; Wiedergabe</p>
           </div>
           <button class="btn-cpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
         </div>
@@ -226,7 +226,7 @@
         <div class="hdr">
           <div>
             <h3>6. GPU-Einzelansicht &bdquo;on board (Innenraum-Kamera Fahrersitz)&ldquo; (LS_DYNA_CU &middot; RTX 5090 FP64)</h3>
-            <p>Links: Zeitlupe (0.79 MB) &middot; Rechts: Echtzeit (0.37 MB) &middot; 1&times; Wiedergabe</p>
+            <p>Links: Zeitlupe (1.57 MB) &middot; Rechts: Echtzeit (0.33 MB) &middot; 1&times; Wiedergabe</p>
           </div>
           <button class="btn-cpu" onclick="this.closest('.card').querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play();});">&#8634; Beide abspielen</button>
         </div>
@@ -278,24 +278,26 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Rechenzeit (760.583 Zyklen)</strong></td><td class="num">&mdash;</td><td class="num">13.554 s (3 h 45 min)</td><td class="num"><strong>806 s (13,4 min)</strong></td><td class="pass">16,8&times; schneller</td></tr>
-            <tr><td><strong>Energy Ratio (E<sub>tot</sub> / E<sub>0</sub>)</strong></td><td class="num">&mdash;</td><td class="num">1,01723</td><td class="num"><strong>0,99892</strong></td><td class="pass">0,11 % Abweichung</td></tr>
-            <tr><td><strong>ASI (DIN EN 16303 Tab. 7)</strong></td><td class="num">0,926 (@ 210 ms)</td><td class="num">0,909 (@ 192,1 ms)</td><td class="num"><strong>0,868 (@ 194,8 ms)</strong></td><td class="pass">PASS (&Delta; = &minus;0,058, zul. &plusmn;0,10)</td></tr>
-            <tr><td><strong>THIV (DIN EN 16303 Tab. 8)</strong></td><td class="num">22,6 km/h (@ 132 ms)</td><td class="num">23,4 km/h (@ 137,1 ms)</td><td class="num"><strong>23,1 km/h (@ 135,5 ms)</strong></td><td class="pass">PASS (&Delta; = +0,5 km/h, zul. &plusmn;3,0)</td></tr>
-            <tr><td><strong>Dyn. Durchbiegung D<sub>m</sub></strong></td><td class="num">0,70 m</td><td class="num">0,82 m</td><td class="num"><strong>0,85 m</strong></td><td>Pfosten 0: 59,7 vs. 59,2 cm</td></tr>
-            <tr><td><strong>Bleibende Durchbiegung</strong></td><td class="num">0,60 m</td><td class="num">0,66 m</td><td class="num"><strong>0,68 m</strong></td><td>Deformierte L&auml;nge: 16,9 m (Mess. 16,0 m)</td></tr>
+            <tr><td><strong>Rechenzeit (760.583 Zyklen)</strong></td><td class="num">&mdash;</td><td class="num">13.554 s (3 h 45 min)</td><td class="num"><strong>1.721 s (28,7 min)</strong></td><td class="pass">7,9&times; schneller (v1.1 Vollphysik)</td></tr>
+            <tr><td><strong>Energy Ratio (E<sub>tot</sub> / E<sub>0</sub>)</strong></td><td class="num">&mdash;</td><td class="num">1,01723</td><td class="num"><strong>0,99958</strong></td><td class="pass">0,04 % Abweichung</td></tr>
+            <tr><td><strong>ASI (DIN EN 16303 Tab. 7)</strong></td><td class="num">0,926 (@ 210 ms)</td><td class="num">0,909 (@ 192,1 ms)</td><td class="num"><strong>0,957 (@ 189,7 ms)</strong></td><td class="pass">PASS (&Delta; = +0,031, Klasse A &le; 1,0)</td></tr>
+            <tr><td><strong>THIV (DIN EN 16303 Tab. 8)</strong></td><td class="num">22,6 km/h (@ 132 ms)</td><td class="num">23,4 km/h (@ 137,1 ms)</td><td class="num"><strong>23,9 km/h (@ 135,5 ms)</strong></td><td class="pass">PASS (&Delta; = +1,3 km/h, &Delta;t = +3,5 ms)</td></tr>
+            <tr><td><strong>Gierwinkel (0&ndash;300 ms / 0,80 s)</strong></td><td class="num">+15,2&deg; (@ 0,80 s)</td><td class="num">+5,7&deg; / +15,6&deg;</td><td class="num"><strong>+5,8&deg; / +29,5&deg;</strong></td><td class="pass">Stabile Ausfahrt (kein Zur&uuml;ckdrehen!)</td></tr>
+            <tr><td><strong>Dyn. Durchbiegung D<sub>m</sub> / W<sub>m</sub></strong></td><td class="num">0,70 m / 0,80 m</td><td class="num">0,82 m / 0,84 m</td><td class="num"><strong>0,82 m / 0,86 m</strong></td><td class="pass">Exakt 0,00 m Differenz zu CPU</td></tr>
+            <tr><td><strong>Bleibende Durchbiegung / Pfosten 1</strong></td><td class="num">0,60 m / 55,0 cm</td><td class="num">0,66 m / 58,4 cm</td><td class="num"><strong>0,68 m / 56,8 cm</strong></td><td>Pfosten 1 nur +1,8 cm zur Messung</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="card">
-        <h3 style="margin-bottom:10px;">Direktvergleich GPU vs. CPU vs. Messung (300 DPI)</h3>
+        <h3 style="margin-bottom:10px;">Direktvergleich GPU v1.1 vs. CPU vs. Messung (300 DPI)</h3>
         <div class="grid2">
           <a href="plots/01_benchmark_speedup.png" target="_blank"><img src="plots/01_benchmark_speedup.png" alt="Benchmark Speedup" /></a>
           <a href="plots/02_energy_balance_gpu_vs_cpu.png" target="_blank"><img src="plots/02_energy_balance_gpu_vs_cpu.png" alt="Energiebilanz GPU vs CPU" /></a>
           <a href="plots/03_din_en_16303_asi_thiv.png" target="_blank"><img src="plots/03_din_en_16303_asi_thiv.png" alt="DIN EN 16303 ASI und THIV" /></a>
           <a href="plots/04_guardrail_deflection_comparison.png" target="_blank"><img src="plots/04_guardrail_deflection_comparison.png" alt="Leitplanken- und Pfostenverformung" /></a>
         </div>
+        <a href="plots/05_yaw_trajectory_comparison.png" target="_blank"><img class="full-img" src="plots/05_yaw_trajectory_comparison.png" alt="Gierwinkel-Vergleich GPU v1.1 vs CPU vs Messung" /></a>
       </div>
 
       <div class="card">
