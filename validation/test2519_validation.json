@@ -83,6 +83,22 @@
     "thivTimeLimitMs": 50.0,
     "thivTab8Pass": true
   },
+  "yawValidation": {
+    "validWindowS": [
+      0.0,
+      0.82
+    ],
+    "validSampleCount": 223,
+    "measuredYawAt0p80sDeg": 15.15,
+    "simYawAt0p80sDeg": 29.45,
+    "deltaAt0p80sDeg": 14.3,
+    "rmse0to0p30sDeg": 2.73,
+    "rmse0to0p82sDeg": 9.65,
+    "mae0to0p82sDeg": 8.39,
+    "maxAbsErr0to0p82sDeg": 14.56,
+    "pearsonR0to0p82s": 0.9953,
+    "note": "Messwerte ab t > 0.82 s (Ausreisser) abgeschnitten und nicht beruecksichtigt"
+  },
   "measured": {
     "asiMax": 0.926,
     "asiTimeMs": 210.0,
@@ -99,6 +115,8 @@
       "1": 55.0,
       "2": 2.0,
       "3": 0.0
-    }
+    },
+    "yawAt0p80sDeg": 15.15,
+    "yawValidCutoffS": 0.82
   }
 }
