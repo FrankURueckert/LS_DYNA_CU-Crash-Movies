@@ -28,7 +28,7 @@
       "Zeitlupe": {
         "file": "movies/SideBySide_Cam_RearB_Zeitlupe.mp4",
         "frames": 231,
-        "mb": 0.78
+        "mb": 0.83
       },
       "Echtzeit": {
         "file": "movies/SideBySide_Cam_RearB_Echtzeit.mp4",
@@ -40,7 +40,7 @@
       "Zeitlupe": {
         "file": "movies/SideBySide_Cam_Front_Zeitlupe.mp4",
         "frames": 231,
-        "mb": 0.66
+        "mb": 0.63
       },
       "Echtzeit": {
         "file": "movies/SideBySide_Cam_Front_Echtzeit.mp4",
@@ -52,24 +52,24 @@
       "Zeitlupe": {
         "file": "movies/SideBySide_Cam_Rear_Zeitlupe.mp4",
         "frames": 231,
-        "mb": 0.67
+        "mb": 0.66
       },
       "Echtzeit": {
         "file": "movies/SideBySide_Cam_Rear_Echtzeit.mp4",
         "frames": 69,
-        "mb": 0.17
+        "mb": 0.16
       }
     },
     "Cam_OnBoard": {
       "Zeitlupe": {
         "file": "movies/SideBySide_Cam_OnBoard_Zeitlupe.mp4",
         "frames": 231,
-        "mb": 1.07
+        "mb": 1.09
       },
       "Echtzeit": {
         "file": "movies/SideBySide_Cam_OnBoard_Echtzeit.mp4",
         "frames": 69,
-        "mb": 0.24
+        "mb": 0.25
       }
     }
   },
@@ -78,7 +78,7 @@
       "Zeitlupe": {
         "file": "movies/GPU_Test2519_Cam_Axial_Zeitlupe.mp4",
         "frames": 231,
-        "mb": 0.5
+        "mb": 0.49
       },
       "Echtzeit": {
         "file": "movies/GPU_Test2519_Cam_Axial_Echtzeit.mp4",
@@ -102,7 +102,7 @@
       "Zeitlupe": {
         "file": "movies/GPU_Test2519_Cam_RearB_Zeitlupe.mp4",
         "frames": 231,
-        "mb": 0.76
+        "mb": 0.85
       },
       "Echtzeit": {
         "file": "movies/GPU_Test2519_Cam_RearB_Echtzeit.mp4",
@@ -114,19 +114,19 @@
       "Zeitlupe": {
         "file": "movies/GPU_Test2519_Cam_Front_Zeitlupe.mp4",
         "frames": 231,
-        "mb": 0.72
+        "mb": 0.67
       },
       "Echtzeit": {
         "file": "movies/GPU_Test2519_Cam_Front_Echtzeit.mp4",
         "frames": 69,
-        "mb": 0.17
+        "mb": 0.16
       }
     },
     "Cam_Rear": {
       "Zeitlupe": {
         "file": "movies/GPU_Test2519_Cam_Rear_Zeitlupe.mp4",
         "frames": 231,
-        "mb": 0.7
+        "mb": 0.67
       },
       "Echtzeit": {
         "file": "movies/GPU_Test2519_Cam_Rear_Echtzeit.mp4",
@@ -138,12 +138,12 @@
       "Zeitlupe": {
         "file": "movies/GPU_Test2519_Cam_OnBoard_Zeitlupe.mp4",
         "frames": 231,
-        "mb": 1.57
+        "mb": 1.64
       },
       "Echtzeit": {
         "file": "movies/GPU_Test2519_Cam_OnBoard_Echtzeit.mp4",
         "frames": 69,
-        "mb": 0.33
+        "mb": 0.34
       }
     }
   }

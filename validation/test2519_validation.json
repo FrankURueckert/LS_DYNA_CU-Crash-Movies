@@ -1,66 +1,66 @@
 {
   "simulation": {
-    "asiMax": 0.957,
-    "asiTimeMs": 189.7,
-    "asiPeak1": 0.615,
+    "asiMax": 0.971,
+    "asiTimeMs": 160.1,
+    "asiPeak1": 0.626,
     "asiPeak1TimeMs": 94.9,
-    "thivKmh": 23.9,
-    "flightTimeMs": 135.5,
-    "axMinG_CFC13": -15.2,
-    "ayMaxG_CFC13": 8.2,
-    "yawAt0p80sDeg": 29.45,
-    "yawAt0p85sDeg": 31.25,
-    "dynamicDeflectionM": 0.82,
+    "thivKmh": 24.0,
+    "flightTimeMs": 138.1,
+    "axMinG_CFC13": -14.32,
+    "ayMaxG_CFC13": 8.94,
+    "yawAt0p80sDeg": 14.46,
+    "yawAt0p85sDeg": 14.97,
+    "dynamicDeflectionM": 0.83,
     "permanentDeflectionM": 0.68,
-    "workingWidthM": 0.86,
-    "deformedLengthM": 17.7,
+    "workingWidthM": 0.88,
+    "deformedLengthM": 17.3,
     "posts": {
       "-3": {
         "xMm": 14000.0,
-        "dynCm": 0.5,
-        "permCm": 0.2
+        "dynCm": 1.0,
+        "permCm": 1.0
       },
       "-2": {
         "xMm": 10000.0,
-        "dynCm": 3.5,
-        "permCm": 2.1
+        "dynCm": 3.8,
+        "permCm": 2.8
       },
       "-1": {
         "xMm": 6000.0,
-        "dynCm": 18.1,
-        "permCm": 14.8
+        "dynCm": 19.3,
+        "permCm": 15.0
       },
       "0": {
         "xMm": 2000.0,
-        "dynCm": 57.6,
-        "permCm": 52.2
+        "dynCm": 60.6,
+        "permCm": 55.7
       },
       "1": {
         "xMm": -2000.0,
-        "dynCm": 70.0,
-        "permCm": 56.8
+        "dynCm": 69.9,
+        "permCm": 55.5
       },
       "2": {
         "xMm": -6000.0,
-        "dynCm": 28.3,
-        "permCm": 22.4
+        "dynCm": 25.2,
+        "permCm": 19.8
       },
       "3": {
         "xMm": -10000.0,
-        "dynCm": 2.4,
-        "permCm": 1.8
+        "dynCm": 2.2,
+        "permCm": 1.3
       },
       "4": {
         "xMm": -14000.0,
-        "dynCm": 0.4,
-        "permCm": -0.6
+        "dynCm": 0.3,
+        "permCm": -0.7
       }
     },
     "frontLeftHubBeamsBrokenFraction": 0.43,
     "frontLeftWheelDetachTimeMs": null,
-    "frontTrackChangeM": 0.238,
-    "tailgateMaxShapeDeviationMm": 15.7,
-    "energyRatio": 0.999583,
+    "frontTrackChangeM": 0.259,
+    "tailgateMaxShapeDeviationMm": 16.7,
+    "energyRatio": 1.00068,
     "massKg": 927.4,
     "cg": {
       "cgBehindFrontAxleMm": 863.0,
@@ -72,14 +72,14 @@
     }
   },
   "dinEn16303": {
-    "asiDelta": 0.031,
+    "asiDelta": 0.045,
     "asiLimitAbs": 0.1,
-    "asiTimeDeltaMs": -20.3,
+    "asiTimeDeltaMs": -49.9,
     "asiTimeLimitMs": 50.0,
     "asiTab7Pass": true,
-    "thivDeltaKmh": 1.27,
+    "thivDeltaKmh": 1.39,
     "thivLimitKmh": 3.0,
-    "thivTimeDeltaMs": 3.5,
+    "thivTimeDeltaMs": 6.1,
     "thivTimeLimitMs": 50.0,
     "thivTab8Pass": true
   },
@@ -90,13 +90,13 @@
     ],
     "validSampleCount": 223,
     "measuredYawAt0p80sDeg": 15.15,
-    "simYawAt0p80sDeg": 29.45,
-    "deltaAt0p80sDeg": 14.3,
-    "rmse0to0p30sDeg": 2.73,
-    "rmse0to0p82sDeg": 9.65,
-    "mae0to0p82sDeg": 8.39,
-    "maxAbsErr0to0p82sDeg": 14.56,
-    "pearsonR0to0p82s": 0.9953,
+    "simYawAt0p80sDeg": 14.46,
+    "deltaAt0p80sDeg": -0.69,
+    "rmse0to0p30sDeg": 3.39,
+    "rmse0to0p82sDeg": 3.17,
+    "mae0to0p82sDeg": 2.69,
+    "maxAbsErr0to0p82sDeg": 6.81,
+    "pearsonR0to0p82s": 0.9852,
     "note": "Messwerte ab t > 0.82 s (Ausreisser) abgeschnitten und nicht beruecksichtigt"
   },
   "measured": {
